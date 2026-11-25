@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block titre %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">Plateforme logistique B2B</span>
+            <h1>{% if nom %}Bienvenue {{ nom }},{% endif %} transportez vos marchandises <span>sans friction.</span></h1>
+            <p>Publiez vos expéditions, recevez des offres de transporteurs qualifiés et suivez chaque livraison en toute transparence.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{% url 'expeditions:liste' %}">
+                    Explorer les expéditions
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn-outline" href="{% url 'vehicules:create' %}">Ajouter un véhicule</a>
+            </div>
+            <div class="hero-trust">
+                <span>Offres transparentes</span>
+                <span>Suivi en temps réel</span>
+                <span>Réseau vérifié</span>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="visual-card">
+                <div class="visual-title">Suivi d'expédition <small>En direct</small></div>
+                <div class="route-line">
+                    <div class="route-point"><small>Départ</small><strong>Tunis</strong></div>
+                    <div class="route-point"><small>Arrivée</small><strong>Sfax</strong></div>
+                </div>
+                <div class="visual-chip">Statut : <strong>En cours de livraison</strong></div>
+                <div class="visual-footer">
+                    <span>Chargé le 12/06</span>
+                    <span>Livraison estimée : 14/06</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat-item">
+            <span class="stat-icon">24/7</span>
+            <div><strong>Disponible</strong><span>À tout moment, où que vous soyez</span></div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">✓</span>
+            <div><strong>Vérifié</strong><span>Chargeurs et transporteurs contrôlés</span></div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">3</span>
+            <div><strong>Étapes seulement</strong><span>Publier, comparer, expédier</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Comment ça marche</span>
+            <h2>Une logistique claire, de bout en bout</h2>
+            <p>TransConnect centralise vos besoins de transport et met en relation les bonnes entreprises au bon moment.</p>
+        </div>
+        <div class="features-grid">
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>Publiez votre expédition</h3>
+                <p>Définissez le trajet, le poids et la date souhaitée en quelques clics.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Comparez les offres</h3>
+                <p>Recevez des propositions détaillées de transporteurs et choisissez la meilleure.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Suivez la livraison</h3>
+                <p>Gardez une visibilité complète sur le statut de chaque expédition.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="cta-band">
+        <span class="eyebrow">Prêt à démarrer ?</span>
+        <h2>Gérez vos expéditions et votre flotte depuis un seul endroit.</h2>
+        <p>Consultez les expéditions publiées ou découvrez les véhicules disponibles sur la plateforme.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'expeditions:liste' %}">Voir les expéditions</a>
+            <a class="btn btn-outline" href="{% url 'vehicules:liste' %}">Voir les véhicules</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

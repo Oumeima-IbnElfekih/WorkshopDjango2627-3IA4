@@ -1,6 +1,18 @@
-<p>est-ce que vous êtes sur de supprimer ? {{vehicule.immatriculation}}</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Oui</button>
-    <a href="{% url 'vehicules:liste' %}">Annuler</a>
-</form>
+{% extends 'base.html' %}
+{% block titre %}Supprimer le véhicule{% endblock %}
+{% block content %}
+<section class="confirm-section">
+    <div class="container-narrow">
+        <div class="panel confirm-card">
+            <div class="confirm-icon" aria-hidden="true">!</div>
+            <h1>Supprimer ce véhicule ?</h1>
+            <p>Vous êtes sur le point de supprimer définitivement le véhicule <strong>{{ vehicule.immatriculation }}</strong>. Cette action est irréversible.</p>
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Oui, supprimer</button>
+                <a class="btn btn-ghost" href="{% url 'vehicules:liste' %}">Annuler</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,15 +1,69 @@
 {% extends 'base.html' %}
-{% block titre %} Liste véhicules {% endblock %}
-{% block content %} 
-<h1> Liste des véhicules </h1>
-<ul>
-    {% for e in vehicules %}
-<li><a>{{e.immatriculation}}</a> <br/>
-<a href="{% url 'vehicules:update' e.pk%}">Update</a> <a href="{% url 'vehicules:delete' e.pk%}">Delete</a>
-<hr/>
-</li>
-{% empty %}
-<p>No content</p>
-    {% endfor %}
-</ul>
- {% endblock %}
+{% block titre %}Véhicules{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="{% url 'home' %}">Accueil</a><span>/</span><span>Véhicules</span>
+        </nav>
+        <div class="page-head-row">
+            <div>
+                <span class="eyebrow">Espace transporteur</span>
+                <h1>Liste des véhicules</h1>
+                <p>Gérez votre flotte et suivez la disponibilité de chaque véhicule.</p>
+            </div>
+            <div class="actions">
+                <span class="count-pill">{{ vehicules|length }} véhicule(s)</span>
+                <a class="btn btn-primary" href="{% url 'vehicules:create' %}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    Nouveau véhicule
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="panel">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Immatriculation</th>
+                            <th>Type</th>
+                            <th>Capacité</th>
+                            <th>Entreprise</th>
+                            <th>Disponibilité</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in vehicules %}
+                            <tr>
+                                <td><strong>{{ e.immatriculation }}</strong></td>
+                                <td>{{ e.get_type_vehicule_display }}</td>
+                                <td>{{ e.capacite_kg }} kg</td>
+                                <td>{{ e.entreprise.raison_sociale }}</td>
+                                <td>
+                                    <span class="badge {% if e.disponible %}badge-disponible{% else %}badge-indisponible{% endif %}">
+                                        {% if e.disponible %}Disponible{% else %}Indisponible{% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <a class="btn btn-soft btn-sm" href="{% url 'vehicules:update' e.pk %}">Modifier</a>
+                                        <a class="btn btn-ghost btn-sm" href="{% url 'vehicules:delete' e.pk %}">Supprimer</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr class="empty-row"><td colspan="6">Aucun véhicule enregistré pour le moment.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

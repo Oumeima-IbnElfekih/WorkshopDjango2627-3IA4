@@ -1,6 +1,52 @@
-<h1>Formulaire Véhicule</h1>
-<form method="post" >
-    {% csrf_token %}
- {{form.as_p}}
- <button type="submit">Enregister</button>
-</form>
+{% extends 'base.html' %}
+{% block titre %}{% if form.instance.pk %}Modifier le véhicule{% else %}Nouveau véhicule{% endif %}{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="{% url 'home' %}">Accueil</a><span>/</span>
+            <a href="{% url 'vehicules:liste' %}">Véhicules</a><span>/</span>
+            <span>{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %}</span>
+        </nav>
+        <div class="page-head-row">
+            <div>
+                <span class="eyebrow">Espace transporteur</span>
+                <h1>{% if form.instance.pk %}Modifier le véhicule{% else %}Nouveau véhicule{% endif %}</h1>
+                <p>Renseignez les informations du véhicule pour le rendre visible sur la plateforme.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container form-layout">
+        <form class="panel form-card" method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            {% for field in form %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Enregistrer</button>
+                <a class="btn btn-ghost" href="{% url 'vehicules:liste' %}">Annuler</a>
+            </div>
+        </form>
+
+        <aside class="panel form-aside">
+            <h3>Bon à savoir</h3>
+            <ul>
+                <li>L'immatriculation doit être unique.</li>
+                <li>La capacité est exprimée en kilogrammes.</li>
+                <li>Le véhicule doit être rattaché à une entreprise transporteur.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}

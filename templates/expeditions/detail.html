@@ -1,31 +1,79 @@
-<h1> détails de l'expédition avec référence {{expedition.reference}}</h1>
-<ul>
-    <li>
-        {{expedition.ville_depart}}
-    </li>
-    <li>{{expedition.ville_arrivee}}</li>
-    <li>{{expedition.statut}}</li>
+{% extends 'base.html' %}
+{% block titre %}Détail expédition{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="{% url 'home' %}">Accueil</a><span>/</span>
+            <a href="{% url 'expeditions:liste' %}">Expéditions</a><span>/</span>
+            <span>{{ expedition.reference }}</span>
+        </nav>
+        <div class="page-head-row">
+            <div>
+                <span class="eyebrow">Détail de l'expédition</span>
+                <h1>{{ expedition.reference }}</h1>
+                <p>{{ expedition.ville_depart }} → {{ expedition.ville_arrivee }}</p>
+            </div>
+            <span class="badge badge-{{ expedition.statut }}">{{ expedition.get_statut_display }}</span>
+        </div>
+    </div>
+</section>
 
-</ul>
-<h3>Offres reçues</h3>
-<table>
-    <thead>
-        <tr>
-            <th>Transporteur</th>
-            <th>Véhicule</th>
-            <th>Prix</th>
-        
-        </tr>
-    </thead>
-    <tbody>
-        {% for offre in offres %}
-        <tr>
-            <td><a >{{ offre.transporteur.raison_sociale }}</a></td>
-            <td><a >{{ offre.vehicule.immatriculation }}</a></td>
-            <td><a >{{ offre.prix}} TND</a></td>
-                 </tr>
-        {% empty %}
-        <tr>Aucune offre pour cette expédition</tr>
-        {% endfor %}
-    </tbody>
-</table>
+<section class="section">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="panel">
+                <div class="panel-head"><h2>Informations de l'expédition</h2></div>
+                <div class="info-grid">
+                    <div class="info-box"><span>Ville de départ</span><strong>{{ expedition.ville_depart }}</strong></div>
+                    <div class="info-box"><span>Ville d'arrivée</span><strong>{{ expedition.ville_arrivee }}</strong></div>
+                    <div class="info-box"><span>Date souhaitée</span><strong>{{ expedition.date_souhaitee|date:"d/m/Y" }}</strong></div>
+                    <div class="info-box"><span>Poids</span><strong>{{ expedition.poids_kg }} kg</strong></div>
+                </div>
+            </div>
+
+            <aside class="panel summary-panel">
+                <h2>Résumé</h2>
+                <div class="summary-row"><span>Référence</span><strong>{{ expedition.reference }}</strong></div>
+                <div class="summary-row"><span>Statut</span><strong>{{ expedition.get_statut_display }}</strong></div>
+                <div class="summary-row"><span>Chargeur</span><strong>{{ expedition.entreprise.raison_sociale }}</strong></div>
+                <div class="summary-row"><span>Publiée le</span><strong>{{ expedition.created_at|date:"d/m/Y" }}</strong></div>
+                <a class="btn btn-ghost" href="{% url 'expeditions:liste' %}">Retour à la liste</a>
+            </aside>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h2>Offres reçues</h2>
+                <span class="count-pill">{{ offres|length }} offre(s)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transporteur</th>
+                            <th>Véhicule</th>
+                            <th>Délai</th>
+                            <th>Prix</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for offre in offres %}
+                            <tr>
+                                <td><strong>{{ offre.transporteur.raison_sociale }}</strong></td>
+                                <td>{{ offre.vehicule.immatriculation }}</td>
+                                <td>{{ offre.delai_jours }} jour(s)</td>
+                                <td><strong>{{ offre.prix }} TND</strong></td>
+                                <td><span class="badge badge-{{ offre.statut }}">{{ offre.get_statut_display }}</span></td>
+                            </tr>
+                        {% empty %}
+                            <tr class="empty-row"><td colspan="5">Aucune offre pour cette expédition.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

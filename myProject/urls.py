@@ -17,10 +17,14 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 from .views import homePage,homePageWithName
+from EntrepriseApp.views import RegistrationView
 urlpatterns = [
+    path('users/registration',RegistrationView.as_view(), name='register'),
+    path('users/',include("django.contrib.auth.urls")),
     path("",homePage, name='home'),
     path("home/<str:name>",homePageWithName),
     path('admin/', admin.site.urls),
+    path("entreprises/", include("EntrepriseApp.urls")),
     path("expeditions/", include("ExpeditionApp.urls")),
       path("vehicules/", include("VehiculeApp.urls"))
 ]

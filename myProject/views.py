@@ -1,5 +1,9 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+
+
 def homePage(request):
-    return HttpResponse("Welcome to home page" )
-def homePageWithName(request,name):
-    return HttpResponse(f"Welcome to home page {name}" )
+    return render(request, 'home.html')
+
+
+def homePageWithName(request, name):
+    return render(request, 'home.html', {'nom': name})

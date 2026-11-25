@@ -1,12 +1,55 @@
 {% extends 'base.html' %}
-{% block titre %} Liste expéditions {% endblock %}
+{% block titre %}Expéditions{% endblock %}
 {% block content %}
-<h1> Liste des expéditions publiées</h1>
-<ul>
-    {% for e in liste %}
-<li><a href="{% url 'expeditions:detail' e.reference %}">{{e.reference}}</a></li>
-{% empty %}
-<p>Aucune expéditions trouvées (publiées)</p>
-    {% endfor %}
-</ul>
+<section class="page-head">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="{% url 'home' %}">Accueil</a><span>/</span><span>Expéditions</span>
+        </nav>
+        <div class="page-head-row">
+            <div>
+                <span class="eyebrow">Espace chargeur</span>
+                <h1>Expéditions publiées</h1>
+                <p>Découvrez les expéditions ouvertes aux offres des transporteurs partenaires.</p>
+            </div>
+            <span class="count-pill">{{ liste|length }} expédition(s)</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card-grid">
+            {% for e in liste %}
+                <article class="expedition-card">
+                    <div class="card-top">
+                        <span class="reference">{{ e.reference }}</span>
+                        <span class="badge badge-{{ e.statut }}">{{ e.get_statut_display }}</span>
+                    </div>
+                    <div class="route">
+                        <div><span class="route-label">Départ</span><strong>{{ e.ville_depart }}</strong></div>
+                        <span class="route-arrow" aria-hidden="true">→</span>
+                        <div><span class="route-label">Arrivée</span><strong>{{ e.ville_arrivee }}</strong></div>
+                    </div>
+                    <dl class="meta-list">
+                        <div><dt>Date souhaitée</dt><dd>{{ e.date_souhaitee|date:"d/m/Y" }}</dd></div>
+                        <div><dt>Poids</dt><dd>{{ e.poids_kg }} kg</dd></div>
+                        <div><dt>Entreprise</dt><dd>{{ e.entreprise.raison_sociale }}</dd></div>
+                    </dl>
+                    <a class="btn btn-soft" href="{% url 'expeditions:detail' e.reference %}">
+                        Voir le détail
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">↗</div>
+                    <h3>Aucune expédition pour le moment</h3>
+                    <p>Les expéditions publiées apparaîtront ici dès qu'elles seront disponibles.</p>
+                    <a class="btn btn-soft" href="{% url 'home' %}">Retour à l'accueil</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 {% endblock %}
