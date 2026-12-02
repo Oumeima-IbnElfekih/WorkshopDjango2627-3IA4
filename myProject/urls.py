@@ -18,7 +18,12 @@ from django.contrib import admin
 from django.urls import path,include
 from .views import homePage,homePageWithName
 from EntrepriseApp.views import RegistrationView
+from rest_framework.routers import DefaultRouter
+from ExpeditionApp.api_views import ExpeditionViewSet
+router= DefaultRouter()
+router.register('expeditions',ExpeditionViewSet)
 urlpatterns = [
+    path('api/',include(router.urls)),
     path('users/registration',RegistrationView.as_view(), name='register'),
     path('users/',include("django.contrib.auth.urls")),
     path("",homePage, name='home'),

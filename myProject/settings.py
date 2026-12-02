@@ -40,7 +40,9 @@ INSTALLED_APPS = [
     'EntrepriseApp',
     'VehiculeApp',
     'ExpeditionApp',
-    'offreApp'
+    'offreApp',
+    'rest_framework',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
